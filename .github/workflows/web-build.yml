@@ -29,7 +29,9 @@ jobs:
             echo "::error title=Build rc=$rc::$(grep -v '^+' build.log | tail -n 12 | cut -c1-300 | tr '\n' '|')"
             echo "::error title=letzte Befehle::$(tail -n 8 build.log | cut -c1-300 | tr '\n' '|')"
             L=$(find build -name config.log | head -1)
-            echo "::error title=config.log::$(grep -n -B2 -A12 'sizeof (wchar_t)\|conftest' "$L" | tail -n 40 | cut -c1-300 | tr '\n' '|')"
+            echo "::error title=cfg1::$(grep -n 'sizeof (wchar_t)' "$L" | head -3 | cut -c1-200 | tr '\n' '|')"
+            echo "::error title=cfg2::$(awk '/checking size of wchar_t/{f=1} f' "$L" | grep -v '^|' | head -45 | cut -c1-260 | tr '\n' '|')"
+            echo "::error title=node::$(which node; node --version; ls emsdk/node 2>&1 | head -3) | $(ls emsdk | head -20 | tr '\n' ' ')"
             exit $rc
           fi
       - name: Ergebnis prüfen
