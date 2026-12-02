@@ -65,3 +65,25 @@ body.introing{overflow:hidden}
   .hero-panel{padding:18px 16px}
   .wordmark{width:min(100%,260px);margin-bottom:10px}
 }
+
+/* ===== Online spielen ===== */
+.btn-play{background:var(--cyan);color:var(--ink);box-shadow:inset 0 -5px 0 #138aa3}
+.btn-play:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.btn-play[aria-disabled=true]{opacity:.5;pointer-events:none}
+.btn-ghost-d{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn-ghost-d:hover{background:rgba(11,23,48,.08)}
+.playgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.pcard{background:#fff;padding:26px 24px 28px;display:flex;flex-direction:column;gap:14px;align-items:flex-start;box-shadow:0 0 0 2px rgba(11,23,48,.1) inset}
+.pcard h3{font:800 1.25rem var(--head);letter-spacing:-.01em}
+.pcard .apkh{margin-top:12px}
+.pcard p{color:var(--muted);margin:0}
+.pcard .btn{margin-top:auto}
+.fld{display:grid;gap:6px;width:100%;font-weight:600;font-size:.9rem;color:var(--ink)}
+.fld input,.fld select{width:100%;padding:12px 12px;font:500 1rem var(--body);border:2px solid #b9c7de;background:#f5f8fe;color:var(--ink);border-radius:0}
+.fld input:focus,.fld select:focus{outline:3px solid var(--cyan);outline-offset:1px;border-color:var(--cyan)}
+.row2{display:grid;grid-template-columns:110px 1fr;gap:12px;width:100%}
+.playopts{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;margin-top:22px}
+.fld.inline{display:flex;align-items:center;gap:10px;width:auto}.fld.inline select{width:auto}
+.pstatus{color:#a43b00;font-weight:600;margin:0}
+.pnote{color:var(--muted);font-size:.9rem;margin:0;flex:1 1 320px}
+@media (max-width:980px){.playgrid{grid-template-columns:1fr}.pcard .btn{margin-top:6px}}

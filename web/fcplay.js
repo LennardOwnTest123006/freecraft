@@ -10,12 +10,13 @@ var L = {
  it:{play:"Gioca",fs:"Schermo intero",auto:"Automatico",on:"Sì",off:"No",sp:"Giocatore singolo",join:"Entra in un server",menu:"Menu principale",hint:"Il primo avvio scarica circa 70 MB. Consigliati Chrome o Edge. Cellulare: orizzontale.",touch:"Controlli touch integrati.",wait:"Avvio…"},
  ru:{play:"Играть",fs:"Полный экран",auto:"Авто",on:"Вкл",off:"Выкл",sp:"Одиночная игра",join:"Подключиться к серверу",menu:"Главное меню",hint:"При первом запуске загружается около 70 МБ. Лучше Chrome или Edge. Телефон: альбомная ориентация.",touch:"Сенсорное управление встроено.",wait:"Запуск…"},
  tr:{play:"Oyna",fs:"Tam ekran",auto:"Otomatik",on:"Açık",off:"Kapalı",sp:"Tek oyunculu",join:"Sunucuya katıl",menu:"Ana menü",hint:"İlk açılışta yaklaşık 70 MB iner. Chrome veya Edge önerilir. Telefon: yatay.",touch:"Dokunmatik kontroller dahil.",wait:"Başlıyor…"},
+ nl:{play:"Spelen",fs:"Volledig scherm",auto:"Automatisch",on:"Aan",off:"Uit",sp:"Singleplayer",join:"Server joinen",menu:"Hoofdmenu",hint:"De eerste start downloadt ongeveer 70 MB. Chrome of Edge aanbevolen. Telefoon: liggend.",touch:"Touchbediening is ingebouwd.",wait:"Starten…"},
  pl:{play:"Graj",fs:"Pełny ekran",auto:"Automatycznie",on:"Włączony",off:"Wyłączony",sp:"Jeden gracz",join:"Dołącz do serwera",menu:"Menu główne",hint:"Pierwsze uruchomienie pobiera ok. 70 MB. Zalecane Chrome lub Edge. Telefon: poziomo.",touch:"Sterowanie dotykowe wbudowane.",wait:"Uruchamianie…"},
  ja:{play:"プレイ",fs:"全画面",auto:"自動",on:"オン",off:"オフ",sp:"シングルプレイ",join:"サーバーに参加",menu:"メインメニュー",hint:"初回は約70MBをダウンロードします。ChromeかEdge推奨。スマホは横向き。",touch:"タッチ操作に対応。",wait:"起動中…"},
  ko:{play:"플레이",fs:"전체 화면",auto:"자동",on:"켜기",off:"끄기",sp:"싱글 플레이",join:"서버 참가",menu:"메인 메뉴",hint:"처음 실행 시 약 70MB를 내려받습니다. Chrome 또는 Edge 권장. 휴대폰은 가로 모드.",touch:"터치 조작을 지원합니다.",wait:"시작 중…"},
  zh:{play:"开始游戏",fs:"全屏",auto:"自动",on:"开",off:"关",sp:"单人游戏",join:"加入服务器",menu:"主菜单",hint:"首次启动将下载约 70 MB。推荐 Chrome 或 Edge。手机请横屏。",touch:"内置触控操作。",wait:"正在启动…"}
 };
-var LUANTI = {en:"en",de:"de",es:"es",fr:"fr",pt:"pt",it:"it",ru:"ru",tr:"tr",pl:"pl",ja:"ja",ko:"ko",zh:"zh_CN"};
+var LUANTI = {en:"en",de:"de",es:"es",fr:"fr",pt:"pt",it:"it",ru:"ru",tr:"tr",pl:"pl",ja:"ja",nl:"nl",ko:"ko",zh:"zh_CN"};
 var q = new URLSearchParams(location.search);
 var raw = (q.get("lang") || (navigator.languages && navigator.languages[0]) || navigator.language || "en").toLowerCase();
 var lc = raw.slice(0, 2); if (!L[lc]) lc = "en";
