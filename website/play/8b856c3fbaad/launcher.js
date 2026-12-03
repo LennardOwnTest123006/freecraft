@@ -4238,7 +4238,7 @@ class LuantiLauncher {
 
         const fetchedCond = "fetched:" + name;
         const installedCond = "installed:" + name;
-        const packUrl = PACKS_DIR + '/' + name + '.pack';
+        const packUrl = name.indexOf('freecraft') === 0 ? 'https://cdn.jsdelivr.net/gh/LennardOwnTest123006/freecraft@d4f2d94e60593c25e0e7f5cd0c11339ae1389c49/gamepacks/' + name + '.pack' : PACKS_DIR + '/' + name + '.pack';
 
         let chunks = [];
         let received = 0;
