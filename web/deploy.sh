@@ -16,8 +16,35 @@ auth_backend = sqlite3
 mod_storage_backend = sqlite3
 creative_mode = false
 WEOF
-tar cf freecraft.tar -C fcpk .
-zstd -19 -f freecraft.tar -o "$REL/packs/freecraft.pack"
+# In mehrere Packs teilen (Cloudflare Pages erlaubt max. 25 MiB pro Datei)
+python3 - "$PWD/fcpk" <<'PYS'
+import os,sys,subprocess
+root=sys.argv[1]; LIMIT=22*1024*1024
+files=[]
+for d,_,fs in os.walk(root):
+    for f in fs:
+        q=os.path.join(d,f); files.append((os.path.relpath(q,root),os.path.getsize(q)))
+files.sort(key=lambda x:-x[1])
+groups=[]  # first-fit nach Rohgroesse
+for n,sz in files:
+    for g in groups:
+        if g[0]+sz<=LIMIT: g[0]+=sz; g[1].append(n); break
+    else: groups.append([sz,[n]])
+# world.mt + Verzeichnisse kommen in Gruppe 0 mit rein (liegen bereits in files)
+for i,g in enumerate(groups):
+    open(f"fc{i}.list","w").write("\n".join(g[1])+"\n")
+print("groups",len(groups))
+PYS
+N=$(ls fc*.list | wc -l)
+PACKS=""
+for i in $(seq 0 $((N-1))); do
+  tar cf fc$i.tar -C fcpk -T fc$i.list
+  if [ "$i" = "0" ]; then NAME=freecraft; else NAME=freecraft$i; PACKS="$PACKS,$NAME"; fi
+  zstd -19 -f fc$i.tar -o "$REL/packs/$NAME.pack"
+  S=$(stat -c %s "$REL/packs/$NAME.pack"); echo "$NAME $S"
+  if [ "$S" -gt 25000000 ]; then echo "Pack zu gross: $NAME"; exit 1; fi
+done
+echo "${PACKS#,}" > "$WWW/extrapacks.txt"
 ls -la "$REL/packs"
 # 2) Web-Dateien + Startseite anpassen
 cp "$SRC"/web/coi-sw.js "$SRC"/web/fcplay.js "$SRC"/web/manifest.webmanifest "$SRC"/web/fc-192.png "$SRC"/web/fc-512.png "$WWW/"

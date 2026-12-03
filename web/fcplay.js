@@ -71,10 +71,16 @@ window.fcGate = function (start) {
     if (mode !== "menu") p.set("go", "");
     if (mode === "sp" || mode === "") p.set("world", "/luanti/worlds/FreeCraft");
     if (mode === "join") p.delete("world");
-    history.replaceState(null, "", location.pathname + "?" + p.toString().replace(/go=(&|$)/, "go$1"));
-    btn.textContent = T.wait; btn.disabled = true;
-    d.remove();
-    start();
+    function go() {
+      history.replaceState(null, "", location.pathname + "?" + p.toString().replace(/go=(&|$)/, "go$1"));
+      btn.textContent = T.wait; btn.disabled = true;
+      d.remove();
+      start();
+    }
+    /* Weitere Spiel-Packs (Spiel ist wegen 25-MB-Grenze in Teile geteilt) */
+    fetch("extrapacks.txt", {cache: "no-cache"}).then(function (r) { return r.ok ? r.text() : ""; })
+      .catch(function () { return ""; })
+      .then(function (t) { t = (t || "").trim(); if (/^[a-z0-9,]+$/.test(t)) p.set("packs", t); go(); });
   });
 };
 if ("serviceWorker" in navigator) { /* PWA: Offline-Hülle nicht nötig; Manifest genügt für Installation */ }
