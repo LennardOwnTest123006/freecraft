@@ -1,7 +1,7 @@
 'use strict';
 
 // These are relative paths
-const RELEASE_DIR = 'ce2faf05678c'; // set by build_www.sh
+const RELEASE_DIR = '8b856c3fbaad'; // set by build_www.sh
 const PACKS_DIR = RELEASE_DIR + '/packs';
 
 // Wrap the constructor of Worker so that every worker thread
