@@ -15,7 +15,8 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y build-essential cmake tclsh zstd xz-utils python3 git curl wget zip unzip gettext
       - name: luanti-wasm holen
         run: |
-          git clone --depth 1 https://github.com/paradust7/minetest-wasm wasm
+          git clone https://github.com/paradust7/minetest-wasm wasm
+          git -C wasm checkout 2eaa5c5   # getestete Version festhalten
           cp web/deploy.sh wasm/deploy.sh
           sed -i 's|  -DCMAKE_INSTALL_PREFIX="$INSTALL_DIR" \\|  -DCMAKE_INSTALL_PREFIX="$INSTALL_DIR" -DZSTD_BUILD_SHARED=OFF -DZSTD_BUILD_STATIC=ON -DZSTD_BUILD_PROGRAMS=OFF -DZSTD_BUILD_TESTS=OFF \\|' wasm/build_zstd.sh
           grep -n ZSTD_BUILD wasm/build_zstd.sh

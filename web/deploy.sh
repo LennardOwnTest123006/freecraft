@@ -51,7 +51,7 @@ cp "$SRC"/web/coi-sw.js "$SRC"/web/fcplay.js "$SRC"/web/manifest.webmanifest "$S
 python3 - "$WWW/index.html" <<'PY'
 import sys,re
 p=sys.argv[1]; s=open(p).read()
-s=s.replace('<title>Luanti for the Web</title>','<title>FreeCraft</title>\n    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">\n    <meta name="theme-color" content="#000000"><style>html,body{background:#000!important;margin:0}</style><meta name="mobile-web-app-capable" content="yes">\n    <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="fc-192.png">\n    <script src="coi-sw.js"></script>\n    <script src="fcplay.js"></script>',1)
+s=re.sub(r'<title>.*?</title>',lambda m:'<title>FreeCraft</title>\n    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">\n    <meta name="theme-color" content="#000000"><style>html,body{background:#000!important;margin:0}</style><meta name="mobile-web-app-capable" content="yes">\n    <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="fc-192.png">\n    <script src="coi-sw.js"></script>\n    <script src="fcplay.js"></script>',s,count=1,flags=re.S)
 assert 'fcplay.js' in s
 a="mtl.setLang(getDefaultLanguage(), params.has('lang'));"
 assert a in s
