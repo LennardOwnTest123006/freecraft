@@ -51,13 +51,24 @@ cp "$SRC"/web/coi-sw.js "$SRC"/web/fcplay.js "$SRC"/web/manifest.webmanifest "$S
 python3 - "$WWW/index.html" <<'PY'
 import sys,re
 p=sys.argv[1]; s=open(p).read()
-s=s.replace('<title>Luanti for the Web</title>','<title>FreeCraft</title>\n    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">\n    <meta name="theme-color" content="#0b1730"><meta name="mobile-web-app-capable" content="yes">\n    <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="fc-192.png">\n    <script src="coi-sw.js"></script>\n    <script src="fcplay.js"></script>',1)
+s=s.replace('<title>Luanti for the Web</title>','<title>FreeCraft</title>\n    <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">\n    <meta name="theme-color" content="#000000"><style>html,body{background:#000!important;margin:0}</style><meta name="mobile-web-app-capable" content="yes">\n    <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="fc-192.png">\n    <script src="coi-sw.js"></script>\n    <script src="fcplay.js"></script>',1)
 assert 'fcplay.js' in s
 a="mtl.setLang(getDefaultLanguage(), params.has('lang'));"
 assert a in s
 s=s.replace(a,a+"\n          if (window.fcConf) window.fcConf(mtl);",1)
 assert re.search(r'\n\s*startLuanti\(\);\s*\n\s*</script>',s)
 s=re.sub(r'(\n\s*)startLuanti\(\);(\s*\n\s*</script>)',r'\1if (window.fcGate) { window.fcGate(startLuanti); } else { startLuanti(); }\2',s,1)
+open(p,'w').write(s)
+PY
+# Vollbild-Groesse: sichtbaren Bereich statt screen.width nehmen (Handy-Notch / Querformat)
+python3 - "$REL/launcher.js" <<'PY'
+import sys
+p=sys.argv[1]; s=open(p).read()
+a="screenX = screen.width - dockWidth;"
+b="screenY = screen.height;"
+assert a in s and b in s
+s=s.replace(a,"screenX = (window.visualViewport ? Math.round(window.visualViewport.width) : document.documentElement.clientWidth) - dockWidth;",1)
+s=s.replace(b,"screenY = window.visualViewport ? Math.round(window.visualViewport.height) : document.documentElement.clientHeight;",1)
 open(p,'w').write(s)
 PY
 # Pages braucht .nojekyll; Header-Datei für Hosts mit _headers (Netlify/Cloudflare)

@@ -2,7 +2,7 @@ name: Web-Version bauen (WebAssembly)
 on:
   workflow_dispatch:
   push:
-    paths: ["web/**", "tools/extract_game.py", ".github/workflows/web-build.yml"]
+    paths: ["web/**", "tools/**", "engine/**", "game/**", ".github/workflows/web-build.yml"]
 permissions:
   contents: write
 jobs:
@@ -27,6 +27,8 @@ jobs:
           FC_REPO: ${{ github.workspace }}
         run: |
           set +e
+          ./fetch_sources.sh > fetch.log 2>&1 || { tail -n 30 fetch.log; exit 1; }
+          bash "$FC_REPO/tools/apply_engine.sh" "$PWD/sources/luanti" "$FC_REPO"
           ./build_all.sh > build.log 2>&1
           rc=$?
           if [ $rc -ne 0 ]; then

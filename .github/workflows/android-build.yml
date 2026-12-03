@@ -2,7 +2,7 @@ name: Android-APK bauen
 on:
   workflow_dispatch:
   push:
-    paths: ["android/**", "tools/extract_game.py", ".github/workflows/android-build.yml"]
+    paths: ["android/**", "tools/**", "engine/**", "game/**", ".github/workflows/android-build.yml"]
 permissions:
   contents: write
 jobs:
@@ -21,7 +21,9 @@ jobs:
       - name: Pakete
         run: sudo apt-get update && sudo apt-get install -y imagemagick gettext
       - name: Luanti 5.18.0 holen
-        run: git clone --depth 1 --branch 5.18.0 https://github.com/luanti-org/luanti.git luanti
+        run: |
+          git clone --depth 1 --branch 5.18.0 https://github.com/luanti-org/luanti.git luanti
+          bash tools/apply_engine.sh "$PWD/luanti" "$PWD"
       - name: FreeCraft-Spiel einpacken
         run: |
           python3 tools/extract_game.py dl .
