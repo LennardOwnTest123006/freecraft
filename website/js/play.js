@@ -1,7 +1,7 @@
 /* Online spielen: baut die Spiel-Adresse (Browser-Version auf GitHub Pages), prüft ob sie erreichbar ist, merkt sich zuletzt genutzte Server. */
 (function () {
   "use strict";
-  var PLAY_URL = "https://lennardowntest123006.github.io/freecraft/";
+  var PLAY_URL = "play/";
   var $ = function (id) { return document.getElementById(id); };
   var KEYS = {fs: "fc_fs_pref", name: "fc_player_name", recent: "fc_recent_servers"};
   var ls = {
@@ -38,7 +38,7 @@
     for (var k in extra) q.set(k, extra[k]);
     return PLAY_URL + "?" + q.toString();
   }
-  function open_(u) { var w = window.open(u, "_blank", "noopener"); if (!w) location.href = u; }
+  function open_(u) { var w = window.open(new URL(u, location.href).href, "_blank", "noopener"); if (!w) location.href = u; }
   $("goSp").addEventListener("click", function () { if (ready) open_(url("sp", {})); });
   $("joinForm").addEventListener("submit", function (e) {
     e.preventDefault(); if (!ready) return;

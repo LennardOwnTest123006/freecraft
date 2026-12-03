@@ -45,3 +45,6 @@ Im Auswahlfeld gibt es zusätzlich „Automatic". Die Sprachnamen stehen immer a
 ## Effekte (v14)
 - `js/fx.js` + `css/fx.css`: Intro (JumpIn-Games-Logo, 3D-Würfel), schwebende 3D-Voxel-Würfel, Scroll-Fortschritt, 3D-Karten, Scroll-Würfel unten rechts. Mit „Weniger Bewegung“ im System wird alles abgeschaltet.
 - Größen skalieren automatisch (Handy bis 4K) über `clamp()`.
+
+## Browser-Version (Ordner `play/`)
+`play/` enthält die WebAssembly-Version von FreeCraft (gebaut per GitHub Actions aus dem Repo, Workflow „Web-Version bauen“). Das Spielpaket ist in mehrere Teile < 25 MiB geteilt, damit es auf Cloudflare Pages passt. `_headers` setzt die nötigen COOP/COEP-Header für `/play/*` (zusätzlich bringt `play/coi-sw.js` einen Service-Worker-Fallback mit). Neu bauen: Actions → „Web-Version bauen“ → Ordner aus Branch `gh-pages` nach `play/` kopieren.
