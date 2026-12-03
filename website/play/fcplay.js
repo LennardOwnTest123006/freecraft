@@ -39,6 +39,7 @@ window.fcConf = function (mtl) {
   var set = function (k, v) { try { mtl.setConf(k, v); } catch (e) {} };
   set("enable_dynamic_shadows", "false"); set("viewing_range", "60"); set("fps_max", "60");
   set("smooth_lighting", "true"); set("show_technical_names", "false");
+  set("chat_log_level", "none"); /* keine Technik-Fehler im Chat für Spieler */
   set("language", LUANTI[lc]);
   if (touch) { set("touch_controls", "true"); set("touch_use_crosshair", "true"); }
 };

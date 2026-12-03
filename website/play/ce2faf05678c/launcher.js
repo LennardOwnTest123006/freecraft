@@ -1,7 +1,7 @@
 'use strict';
 
 // These are relative paths
-const RELEASE_DIR = '1390530b128a'; // set by build_www.sh
+const RELEASE_DIR = 'ce2faf05678c'; // set by build_www.sh
 const PACKS_DIR = RELEASE_DIR + '/packs';
 
 // Wrap the constructor of Worker so that every worker thread
@@ -3348,8 +3348,8 @@ function fixGeometry(override) {
 
     var isFullScreen = document.fullscreenElement ? true : false;
     if (isFullScreen) {
-        screenX = screen.width - dockWidth;
-        screenY = screen.height;
+        screenX = (window.visualViewport ? Math.round(window.visualViewport.width) : document.documentElement.clientWidth) - dockWidth;
+        screenY = window.visualViewport ? Math.round(window.visualViewport.height) : document.documentElement.clientHeight;
     } else {
         var headerHeight = document.getElementById('header').offsetHeight;
         screenX = document.documentElement.clientWidth - dockWidth;
