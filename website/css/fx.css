@@ -75,7 +75,6 @@ body.introing{overflow:hidden}
 .playgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .pcard{background:#fff;padding:26px 24px 28px;display:flex;flex-direction:column;gap:14px;align-items:flex-start;box-shadow:0 0 0 2px rgba(11,23,48,.1) inset}
 .pcard h3{font:800 1.25rem var(--head);letter-spacing:-.01em}
-.pcard .apkh{margin-top:12px}
 .pcard p{color:var(--muted);margin:0}
 .pcard .btn{margin-top:auto}
 .fld{display:grid;gap:6px;width:100%;font-weight:600;font-size:.9rem;color:var(--ink)}
@@ -87,3 +86,8 @@ body.introing{overflow:hidden}
 .pstatus{color:#a43b00;font-weight:600;margin:0}
 .pnote{color:var(--muted);font-size:.9rem;margin:0;flex:1 1 320px}
 @media (max-width:980px){.playgrid{grid-template-columns:1fr}.pcard .btn{margin-top:6px}}
+
+.pdesk{color:var(--ink);font-weight:700;margin:0;flex:1 1 100%}
+body.nodesk .playgrid .pcard:not(.hostcard),body.nodesk .playopts .fld,body.nodesk .pnote,body.nodesk #pStatus,body.nodesk #pPlayCards{display:none!important}
+body.nodesk .btn-play[href="#play"]{display:none}
+body.nodesk .playgrid{grid-template-columns:1fr}

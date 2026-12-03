@@ -74,3 +74,6 @@ Contact: notification.email321@gmail.com
 ## Uninstall
 
 Windows Settings → Apps → **FreeCraft** → Uninstall, or run `Uninstall FreeCraft.bat` in `%LOCALAPPDATA%\FreeCraft`, or start `FreeCraft Setup.exe` again and press **U**. You can keep a backup of your worlds on the Desktop.
+
+## Nur Desktop
+FreeCraft läuft nur auf Desktop-Computern (Windows-Installer oder Browser am PC/Laptop). Es gibt keine Android-App und kein Handy-Spielen mehr; Handys sehen nur die Website mit einem Hinweis.

@@ -9,8 +9,12 @@
     set: function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
   };
   var ready = false;
+  var blocked = /Android|iPhone|iPad|iPod|Mobi|Silk/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && !matchMedia("(any-pointer:fine)").matches);
+  if (blocked) { document.body.classList.add("nodesk"); var pd = document.getElementById("pDesk"); if (pd) pd.hidden = false; }
   var fs = $("pFs"); if (!fs) return;
-  fs.value = ls.get(KEYS.fs) || "auto";
+  var sv = ls.get(KEYS.fs); fs.value = sv === "on" ? "on" : "off";
+  var gf = $("pGfx"); var gv = ls.get("fc_gfx"); if (gv === "high" || gv === "low") gf.value = gv;
+  gf.addEventListener("change", function () { ls.set("fc_gfx", gf.value); });
   fs.addEventListener("change", function () { ls.set(KEYS.fs, fs.value); });
   var nameEl = $("jName"); nameEl.value = ls.get(KEYS.name) || "";
   function cleanName() {
@@ -34,6 +38,7 @@
     q.set("mode", mode);
     q.set("lang", document.documentElement.lang || "en");
     q.set("fs", fs.value);
+    q.set("gfx", gf.value);
     q.set("name", cleanName());
     for (var k in extra) q.set(k, extra[k]);
     return PLAY_URL + "?" + q.toString();
